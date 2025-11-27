@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Error</title>
+    
+</head>
+<body>
+<div class="container">
+    <h2>Oops! Something went wrong 🚧</h2>
+    <p th:text="${errorMessage}">An unexpected error occurred.</p>
+    <p class="tip">Please try again or go back to login.</p>
+    <a th:href="@{/login}">Back to Login</a>
+</div>
+</body>
+</html>

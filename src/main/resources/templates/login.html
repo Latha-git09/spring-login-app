@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        form div {
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        span {
+            color: red;
+            font-size: 12px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-size: 14px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .success-message {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+	
+	
+	<div class="container">
+	    <h2>Login</h2>
+
+	    <div th:if="${errorMessage != null}" style="color:red; margin-bottom:10px;">
+	        <p th:text="${errorMessage}"></p>
+	    </div>
+
+	    <div th:if="${successMessage != null}" style="color:green; margin-bottom:10px;">
+	        <p th:text="${successMessage}"></p>
+	    </div>
+
+	    <form th:action="@{/login}" th:object="${loginDTO}" method="post">
+	        
+	        <input th:field="*{email}" placeholder="Email"/>
+	        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+	        <input type="password" th:field="*{password}" placeholder="Password"/>
+	        <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+
+	        <button type="submit">Login</button>
+	    </form>
+
+	    <a th:href="@{/register}">Register</a>
+	</div>
+
+</body>
+</html>

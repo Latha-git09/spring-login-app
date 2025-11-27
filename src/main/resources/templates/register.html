@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        form div {
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        span.error {
+            color: red;
+            font-size: 12px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-size: 14px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .success-message {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Register</h2>
+	<form th:action="@{/register}" th:object="${registerDTO}" method="post">
+	    <div>
+	        <input th:field="*{firstName}" placeholder="First Name"/>
+	        <span class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+	    </div>
+	    <div>
+	        <input th:field="*{lastName}" placeholder="Last Name"/>
+	        <span class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+	    </div>
+		<div>
+		    <input type="email" th:field="*{email}" placeholder="Email"/>
+		    <!-- Standard validation error -->
+		    <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+		    <!-- Custom exception error -->
+		    <span class="error" th:if="${emailError}" th:text="${emailError}"></span>
+		</div>
+
+		<div>
+		    <input type="password" th:field="*{password}" placeholder="Password"/>
+		    <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+		</div>
+		<div>
+		    <input type="password" th:field="*{confirmPassword}" placeholder="Confirm Password"/>
+		    <span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+		</div>
+		<div th:if="${passwordError != null}">
+		    <span class="error" th:text="${passwordError}"></span>
+		</div>
+
+		<div>
+		    <input type="text" th:field="*{phoneNumber}" placeholder="Phone Number"/>
+		    <span class="error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></span>
+		</div>
+
+	    <button type="submit">Register</button>
+	</form>
+
+    <a th:href="@{/login}">Already have an account? Login</a>
+    <span class="success-message" th:if="${success}" th:text="${success}"></span>
+</div>
+</body>
+</html>
